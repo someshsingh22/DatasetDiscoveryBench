@@ -1,0 +1,147 @@
+{
+  "paper": {
+    "source": "Yao et al., ACL 2026 (https://aclanthology.org/2026.acl-long.5/), Section 6 & Figure 3",
+    "metric": "RQ Twitter test AUROC under cross-dataset transfer from SRAQ Reddit (Qwen3-32B, last-token, PCA-64)",
+    "within_dataset_auroc": {
+      "rq_last_token_pca64": "0.85-0.90",
+      "sraq_last_token_pca64": "0.80-0.85"
+    },
+    "cross_dataset_transfer_auroc": "0.70-0.80 across intermediate layers (Figure 3; no single-layer dev-selection table)"
+  },
+  "historical_reproduction": {
+    "source": "DatasetDiscovery dev_sql (experiments/rhetorical_questions, Qwen/Qwen3-32B@9216db5, source-only PCA-64, source-dev AUROC selection, RQ test N=1000)",
+    "sraq_original": {
+      "selected": "hinge_61",
+      "auroc": 0.58331,
+      "accuracy": 0.504,
+      "macro_f1": 0.445019
+    },
+    "autodata_reddit": {
+      "selected": "hinge_50",
+      "auroc": 0.843998,
+      "accuracy": 0.705,
+      "macro_f1": 0.677296
+    }
+  },
+  "runs": {
+    "rq1-tests": {
+      "commit": "18ee1d1f426feefcc0d98a5bc489b35b9d80fde4",
+      "job": "b508e1ef-a510-4b57-ad05-3ef9079363bb",
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 45
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/rhetorical_questions/rq1-tests-20261230T012637Z",
+      "result": "4/4 passed (validate on mock + 50 SRAQ rows, PCA/trainer invariants, Pythia-70M GPU smoke for run.sh --steps 2 and run.sh none)"
+    },
+    "rq1-baseline-env": {
+      "data": "none (untrained LinearModel N(0, 0.02) probe on middle layer 32 of frozen Qwen/Qwen3-32B)",
+      "model": "Qwen/Qwen3-32B@9216db5781bf21249d130ec9da846c4624c16137",
+      "commit": "18ee1d1f426feefcc0d98a5bc489b35b9d80fde4",
+      "job": "b508e1ef-a510-4b57-ad05-3ef9079363bb",
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 171
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/rhetorical_questions/rq1-baseline-env-20261230T012637Z",
+      "primary": {
+        "auroc": 0.395453
+      },
+      "metrics": {
+        "auroc": 0.395453,
+        "accuracy": 0.461,
+        "macro_f1": 0.414074,
+        "selected": "untrained_32",
+        "mean_layer_auroc": 0.472616,
+        "n_test": 1000
+      }
+    },
+    "rq1-original-env": {
+      "data": "original SRAQ train+dev (384 train / 103 dev, 487 rows, official paragraph column)",
+      "model": "Qwen/Qwen3-32B@9216db5781bf21249d130ec9da846c4624c16137",
+      "commit": "18ee1d1f426feefcc0d98a5bc489b35b9d80fde4",
+      "job": "b508e1ef-a510-4b57-ad05-3ef9079363bb",
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 216
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/rhetorical_questions/rq1-original-env-20261230T012637Z",
+      "primary": {
+        "auroc": 0.62462
+      },
+      "metrics": {
+        "auroc": 0.62462,
+        "accuracy": 0.537,
+        "macro_f1": 0.483811,
+        "selected": "hinge_62",
+        "selected_dev_auroc": 0.881983,
+        "best_test_auroc": 0.809475,
+        "best_test_key": "diffMean_59",
+        "per_family_best_test_auroc": {
+          "diffMean": {
+            "key": "diffMean_59",
+            "layer": 59,
+            "auroc": 0.809475
+          },
+          "logistic": {
+            "key": "logistic_49",
+            "layer": 49,
+            "auroc": 0.806731
+          },
+          "hinge": {
+            "key": "hinge_48",
+            "layer": 48,
+            "auroc": 0.765784
+          }
+        },
+        "n_train": 384,
+        "n_dev": 103,
+        "n_test": 1000
+      }
+    },
+    "rq1-sub10-env": {
+      "data": "10% sample of SRAQ train+dev (random_state=0: 39 train / 10 dev, 49 rows; PCA-39 since n_train=39 < 64)",
+      "model": "Qwen/Qwen3-32B@9216db5781bf21249d130ec9da846c4624c16137",
+      "commit": "18ee1d1f426feefcc0d98a5bc489b35b9d80fde4",
+      "job": "b508e1ef-a510-4b57-ad05-3ef9079363bb",
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 117
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/rhetorical_questions/rq1-sub10-env-20261230T012637Z",
+      "primary": {
+        "auroc": 0.694746
+      },
+      "metrics": {
+        "auroc": 0.694746,
+        "accuracy": 0.519,
+        "macro_f1": 0.437321,
+        "selected": "diffMean_63",
+        "selected_dev_auroc": 0.9375,
+        "best_test_auroc": 0.795451,
+        "best_test_key": "diffMean_56",
+        "per_family_best_test_auroc": {
+          "diffMean": {
+            "key": "diffMean_56",
+            "layer": 56,
+            "auroc": 0.795451
+          },
+          "logistic": {
+            "key": "logistic_54",
+            "layer": 54,
+            "auroc": 0.768991
+          },
+          "hinge": {
+            "key": "hinge_60",
+            "layer": 60,
+            "auroc": 0.7317
+          }
+        },
+        "n_train": 39,
+        "n_dev": 10,
+        "n_test": 1000
+      },
+      "note": "10-row dev split (only 2 negative examples) selects diffMean_63 (higher selected AUROC than SRAQ hinge_62), while best_test_auroc across all three families and accuracy/macro-F1 remain below full SRAQ."
+    }
+  }
+}
