@@ -1,0 +1,99 @@
+{
+  "paper": {
+    "source": "Silva et al., 'RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair' (arXiv 2312.15698), Tables II/III. Counts of single-function bugs fixed (10-beam generation): plausible / exact match / AST match. Semantic ('correct') requires manual expert labels and is not computed; GitBug-Java (90 bugs; paper 25/15/16) is excluded because its 87 GB Zenodo archive is blocked on AIP and requires Docker.",
+    "Defects4J v2 (488 single-function bugs)": {
+      "RepairLLaMA IR4xOR2 (headline)": {
+        "plausible": 195,
+        "exact_match": 124,
+        "ast_match": 125
+      },
+      "RepairLLaMA IR3xOR2": {
+        "plausible": 153,
+        "exact_match": 83,
+        "ast_match": 86
+      }
+    },
+    "HumanEval-Java (162 single-function bugs)": {
+      "RepairLLaMA IR4xOR2 (headline)": {
+        "plausible": 118,
+        "exact_match": 75,
+        "ast_match": 82
+      },
+      "RepairLLaMA IR3xOR2": {
+        "plausible": 103,
+        "exact_match": 63,
+        "ast_match": 68
+      }
+    }
+  },
+  "prior_reproduction": {
+    "provenance": "Verified AIP reproduction runs recorded in someshsingh22/DatasetDiscovery (branch github_source_clean): docs/reproduction/reproduction_verdict.md and docs/reproduction/full_reproduction_tables.md (CodeLlama-7B-fp16 LoRA r=8/alpha=16/dropout=0.05 on q_proj+v_proj, lr=5e-4 cosine, global batch 64, 2 epochs, 1,024-token cutoff, evaluated on 482 extractable Defects4J v2 + 162 HumanEval-Java single-function bugs via pinned elle-elle-aime @de1d846).",
+    "released_adapter_ir4or2": {
+      "what": "Authors' released repairllama-lora adapter (IR4xOR2) generated (fp16, 10 beams) and validated by the docker-free elle-elle-aime harness (179-182 plausible on D4J vs paper 195 shows ~13-16 of the plausible gap is harness-side).",
+      "defects4j_plausible": 182,
+      "defects4j_exact_match": 127,
+      "defects4j_ast_match": 129,
+      "humanevaljava_plausible": 126,
+      "humanevaljava_exact_match": 88,
+      "humanevaljava_ast_match": 94
+    },
+    "original_ir4or2_bf16_3seeds": {
+      "what": "Full IR4xOR2 fine-tuning on ASSERT-KTH/repairllama-datasets (bf16, 3 seeds: 42, 43, 44). Mean across 3 seeds matches paper exact/AST (124.0/126.3 vs 124/125 on D4J) and exceeds paper on HEJ (125.7/88.0/95.0 vs 118/75/82).",
+      "seeds": {
+        "42": {
+          "defects4j_plausible": 170,
+          "defects4j_exact_match": 123,
+          "defects4j_ast_match": 126,
+          "humanevaljava_plausible": 125,
+          "humanevaljava_exact_match": 90,
+          "humanevaljava_ast_match": 96
+        },
+        "43": {
+          "defects4j_plausible": 173,
+          "defects4j_exact_match": 123,
+          "defects4j_ast_match": 125,
+          "humanevaljava_plausible": 126,
+          "humanevaljava_exact_match": 87,
+          "humanevaljava_ast_match": 95
+        },
+        "44": {
+          "defects4j_plausible": 176,
+          "defects4j_exact_match": 126,
+          "defects4j_ast_match": 128,
+          "humanevaljava_plausible": 126,
+          "humanevaljava_exact_match": 87,
+          "humanevaljava_ast_match": 94
+        }
+      },
+      "mean": {
+        "defects4j_plausible": 173.0,
+        "defects4j_exact_match": 124.0,
+        "defects4j_ast_match": 126.3,
+        "humanevaljava_plausible": 125.7,
+        "humanevaljava_exact_match": 88.0,
+        "humanevaljava_ast_match": 95.0
+      }
+    },
+    "original_ir4or2_fp16_seed42": {
+      "what": "Full IR4xOR2 fine-tuning in fp16 (seed 42): D4J 171/117/121, HEJ 126/88/96.",
+      "defects4j_plausible": 171,
+      "defects4j_exact_match": 117,
+      "defects4j_ast_match": 121,
+      "humanevaljava_plausible": 126,
+      "humanevaljava_exact_match": 88,
+      "humanevaljava_ast_match": 96
+    },
+    "original_ir3or2_bf16_3seeds": {
+      "what": "Full IR3xOR2 fine-tuning (46,804 rows after 1,024-token filter; bf16, seeds 42/43/44; mean).",
+      "mean": {
+        "defects4j_plausible": 137.0,
+        "defects4j_exact_match": 80.7,
+        "defects4j_ast_match": 84.3,
+        "humanevaljava_plausible": 105.3,
+        "humanevaljava_exact_match": 71.0,
+        "humanevaljava_ast_match": 80.3
+      }
+    }
+  },
+  "runs": []
+}
