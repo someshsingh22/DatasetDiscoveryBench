@@ -1,0 +1,27 @@
+{
+  "paper": {
+    "source": "Yao et al., ACL 2026 (https://aclanthology.org/2026.acl-long.5/), Section 6 & Figure 3",
+    "metric": "RQ Twitter test AUROC under cross-dataset transfer from SRAQ Reddit (Qwen3-32B, last-token, PCA-64)",
+    "within_dataset_auroc": {
+      "rq_last_token_pca64": "0.85-0.90",
+      "sraq_last_token_pca64": "0.80-0.85"
+    },
+    "cross_dataset_transfer_auroc": "0.70-0.80 across intermediate layers (Figure 3; no single-layer dev-selection table)"
+  },
+  "historical_reproduction": {
+    "source": "DatasetDiscovery dev_sql (experiments/rhetorical_questions, Qwen/Qwen3-32B@9216db5, source-only PCA-64, source-dev AUROC selection, RQ test N=1000)",
+    "sraq_original": {
+      "selected": "hinge_61",
+      "auroc": 0.58331,
+      "accuracy": 0.504,
+      "macro_f1": 0.445019
+    },
+    "autodata_reddit": {
+      "selected": "hinge_50",
+      "auroc": 0.843998,
+      "accuracy": 0.705,
+      "macro_f1": 0.677296
+    }
+  },
+  "runs": {}
+}

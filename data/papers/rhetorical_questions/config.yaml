@@ -1,0 +1,8 @@
+id: rhetorical_questions
+title: "Rhetorical Questions in LLM Representations: A Linear Probing Study"
+paper: https://aclanthology.org/2026.acl-long.5/
+# Linear probing code and RQ Twitter benchmark from Yao et al. (ACL 2026):
+# src/rq-representation-probing/scripts/linear_model_training/{dataset.py,model.py,trainer.py,utils.py} and
+# external_eval_data/RQ.csv. Original Reddit dataset: SRAQ (Ikumariegbe et al., EMNLP 2025, CC-BY-4.0).
+code: https://github.com/ruyi101/rq-representation-probing/tree/27addf450563325cda446931469ca0daa758c703
+dataset: https://github.com/Abby-OGV/sraq/tree/ee076c2306ee78207a92c0ef118932f38f7891a1/data
