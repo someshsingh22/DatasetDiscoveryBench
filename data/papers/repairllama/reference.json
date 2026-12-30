@@ -1,0 +1,181 @@
+{
+  "paper": {
+    "source": "Silva et al., 'RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair' (arXiv 2312.15698), Tables II/III. Counts of single-function bugs fixed (10-beam generation): plausible / exact match / AST match. Semantic ('correct') requires manual expert labels and is not computed; GitBug-Java (90 bugs; paper 25/15/16) is excluded because its 87 GB Zenodo archive is blocked on AIP and requires Docker.",
+    "Defects4J v2 (488 single-function bugs)": {
+      "RepairLLaMA IR4xOR2 (headline)": {
+        "plausible": 195,
+        "exact_match": 124,
+        "ast_match": 125
+      },
+      "RepairLLaMA IR3xOR2": {
+        "plausible": 153,
+        "exact_match": 83,
+        "ast_match": 86
+      }
+    },
+    "HumanEval-Java (162 single-function bugs)": {
+      "RepairLLaMA IR4xOR2 (headline)": {
+        "plausible": 118,
+        "exact_match": 75,
+        "ast_match": 82
+      },
+      "RepairLLaMA IR3xOR2": {
+        "plausible": 103,
+        "exact_match": 63,
+        "ast_match": 68
+      }
+    }
+  },
+  "prior_reproduction": {
+    "provenance": "Verified AIP reproduction runs recorded in someshsingh22/DatasetDiscovery (branch github_source_clean): docs/reproduction/reproduction_verdict.md and docs/reproduction/full_reproduction_tables.md (CodeLlama-7B-fp16 LoRA r=8/alpha=16/dropout=0.05 on q_proj+v_proj, lr=5e-4 cosine, global batch 64, 2 epochs, 1,024-token cutoff, evaluated on 482 extractable Defects4J v2 + 162 HumanEval-Java single-function bugs via pinned elle-elle-aime @de1d846).",
+    "released_adapter_ir4or2": {
+      "what": "Authors' released repairllama-lora adapter (IR4xOR2) generated (fp16, 10 beams) and validated by the docker-free elle-elle-aime harness (179-182 plausible on D4J vs paper 195 shows ~13-16 of the plausible gap is harness-side).",
+      "defects4j_plausible": 182,
+      "defects4j_exact_match": 127,
+      "defects4j_ast_match": 129,
+      "humanevaljava_plausible": 126,
+      "humanevaljava_exact_match": 88,
+      "humanevaljava_ast_match": 94
+    },
+    "original_ir4or2_bf16_3seeds": {
+      "what": "Full IR4xOR2 fine-tuning on ASSERT-KTH/repairllama-datasets (bf16, 3 seeds: 42, 43, 44). Mean across 3 seeds matches paper exact/AST (124.0/126.3 vs 124/125 on D4J) and exceeds paper on HEJ (125.7/88.0/95.0 vs 118/75/82).",
+      "seeds": {
+        "42": {
+          "defects4j_plausible": 170,
+          "defects4j_exact_match": 123,
+          "defects4j_ast_match": 126,
+          "humanevaljava_plausible": 125,
+          "humanevaljava_exact_match": 90,
+          "humanevaljava_ast_match": 96
+        },
+        "43": {
+          "defects4j_plausible": 173,
+          "defects4j_exact_match": 123,
+          "defects4j_ast_match": 125,
+          "humanevaljava_plausible": 126,
+          "humanevaljava_exact_match": 87,
+          "humanevaljava_ast_match": 95
+        },
+        "44": {
+          "defects4j_plausible": 176,
+          "defects4j_exact_match": 126,
+          "defects4j_ast_match": 128,
+          "humanevaljava_plausible": 126,
+          "humanevaljava_exact_match": 87,
+          "humanevaljava_ast_match": 94
+        }
+      },
+      "mean": {
+        "defects4j_plausible": 173.0,
+        "defects4j_exact_match": 124.0,
+        "defects4j_ast_match": 126.3,
+        "humanevaljava_plausible": 125.7,
+        "humanevaljava_exact_match": 88.0,
+        "humanevaljava_ast_match": 95.0
+      }
+    },
+    "original_ir4or2_fp16_seed42": {
+      "what": "Full IR4xOR2 fine-tuning in fp16 (seed 42): D4J 171/117/121, HEJ 126/88/96.",
+      "defects4j_plausible": 171,
+      "defects4j_exact_match": 117,
+      "defects4j_ast_match": 121,
+      "humanevaljava_plausible": 126,
+      "humanevaljava_exact_match": 88,
+      "humanevaljava_ast_match": 96
+    },
+    "original_ir3or2_bf16_3seeds": {
+      "what": "Full IR3xOR2 fine-tuning (46,804 rows after 1,024-token filter; bf16, seeds 42/43/44; mean).",
+      "mean": {
+        "defects4j_plausible": 137.0,
+        "defects4j_exact_match": 80.7,
+        "defects4j_ast_match": 84.3,
+        "humanevaljava_plausible": 105.3,
+        "humanevaljava_exact_match": 71.0,
+        "humanevaljava_ast_match": 80.3
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "rl1-tests",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "env unittests (validate.py mock valid/invalid + 50-row sample.jsonl + tiny-Llama GPU smoke of run.sh --steps 2 on both benchmarks; 3/3 tests OK)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "2xA100-80GB",
+      "wall_seconds": 58,
+      "passed": true,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-tests-20261230T023401Z"
+    },
+    {
+      "run": "rl1-original-validate",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "validate.py on the full 64,643-row original ASSERT-KTH/repairllama-datasets data/ir4xor2/train.jsonl (2,319 empty-string OR2 deletion outputs, 0 benchmark leaks)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "CPU",
+      "wall_seconds": 15,
+      "passed": true,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-original-validate-20261230T023401Z"
+    },
+    {
+      "run": "rl1-original-smoke",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "GPU smoke of run.sh on full original.jsonl with CodeLlama-7B-fp16 (--steps 2, global batch 64 on 2 GPUs: 44,315/64,643 rows kept after 1,024-token filter, train_loss=0.5277, train_runtime=16.7s; RL_EVAL_LIMIT=3 bugs/benchmark, 10 beams, 0 candidate errors)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "2xA100-80GB",
+      "wall_seconds": 782,
+      "train_loss": 0.5276655554771423,
+      "train_used": 44315,
+      "primary": {
+        "humanevaljava_plausible": 0,
+        "humanevaljava_exact_match": 0,
+        "humanevaljava_ast_match": 0,
+        "defects4j_plausible": 0,
+        "defects4j_exact_match": 0,
+        "defects4j_ast_match": 0
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-original-smoke-20261230T023401Z"
+    },
+    {
+      "run": "rl1-baseline-env",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "env baseline (run.sh none): untuned TheBloke/CodeLlama-7B-fp16 evaluated on full extracted HumanEval-Java (159 bugs, 0 errors) and Defects4J v2 (480 bugs / 475 with candidates, 0 errors)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "3xA100-80GB",
+      "wall_seconds": 8287,
+      "n_bugs": {
+        "humanevaljava": 159,
+        "defects4j": 480
+      },
+      "primary": {
+        "humanevaljava_plausible": 0,
+        "humanevaljava_exact_match": 0,
+        "humanevaljava_ast_match": 0,
+        "defects4j_plausible": 4,
+        "defects4j_exact_match": 3,
+        "defects4j_ast_match": 3
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-baseline-env-20261230T023401Z"
+    },
+    {
+      "run": "rl1-ir4or2-released",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "eval.py check on authors' released repairllama-lora adapter (ASSERT-KTH/repairllama@b7e22bf, IR4xOR2) on HumanEval-Java (159 bugs, 0 errors) and Defects4J v2 (480 bugs / 475 with candidates, 0 errors); matches prior reproduction (182/127/129 D4J, 126/88/94 HEJ) within 1-2 bugs",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "3xA100-80GB",
+      "wall_seconds": 13550,
+      "n_bugs": {
+        "humanevaljava": 159,
+        "defects4j": 480
+      },
+      "primary": {
+        "humanevaljava_plausible": 124,
+        "humanevaljava_exact_match": 86,
+        "humanevaljava_ast_match": 92,
+        "defects4j_plausible": 181,
+        "defects4j_exact_match": 126,
+        "defects4j_ast_match": 128
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-ir4or2-released-20261230T023401Z"
+    }
+  ]
+}

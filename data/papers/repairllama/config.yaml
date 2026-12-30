@@ -1,0 +1,7 @@
+id: repairllama
+title: "RepairLLaMA: Efficient Representations and Fine-Tuned Adapters for Program Repair"
+paper: https://arxiv.org/abs/2312.15698
+code: https://github.com/ASSERT-KTH/repairllama/tree/b7e22bf1632d6df9a718f2498a5cf29a39ba7d87  # src/repairllama
+# Released IR4xOR2 training split (64,643 rows from Megadiff single-function; ~44k-47k kept after the paper's
+# 1,024-token filter; 2,319 rows have empty-string output for OR2 deletion patches; 0 benchmark leaks in validate.py).
+dataset: https://huggingface.co/datasets/ASSERT-KTH/repairllama-datasets/resolve/7308ea5ad957a23f50bf4d19f8b681fc84a06825/data/ir4xor2/train.jsonl
