@@ -1,0 +1,86 @@
+{
+  "paper": {
+    "source": "Tan et al., Decompile-Bench (arXiv 2505.12668), Tables 1 and 3 (converted from percent to [0, 1], unweighted mean over O0..O3)",
+    "ida": {
+      "humaneval_re_exec": 0.1822,
+      "mbpp_re_exec": 0.2449,
+      "humaneval_edit_sim": 0.2115,
+      "mbpp_edit_sim": 0.2318,
+      "github_edit_sim": 0.1975
+    },
+    "end_1.3b_v1.5": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "humaneval_re_exec": 0.1622,
+      "mbpp_re_exec": 0.2054,
+      "humaneval_edit_sim": 0.3834,
+      "mbpp_edit_sim": 0.4041,
+      "github_edit_sim": 0.2157
+    },
+    "dcbench_1.3b_v1.6": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.6",
+      "note": "trained by authors on 10% (~200k pairs) of Decompile-Bench",
+      "humaneval_re_exec": 0.2089,
+      "mbpp_re_exec": 0.2493,
+      "humaneval_edit_sim": 0.4622,
+      "mbpp_edit_sim": 0.4928,
+      "github_edit_sim": 0.2951
+    },
+    "dcbench_6.7b_v1.6": {
+      "model": "LLM4Binary/llm4decompile-6.7b-v1.6",
+      "humaneval_re_exec": 0.3948,
+      "mbpp_re_exec": 0.4367,
+      "humaneval_edit_sim": 0.5472,
+      "mbpp_edit_sim": 0.5670,
+      "github_edit_sim": 0.3279
+    }
+  },
+  "prior_reproduction": {
+    "source": "someshsingh22/DatasetDiscovery@github_source_clean docs/reproduction/{reproduction_verdict.md,full_reproduction_tables.md} (converted from percent to [0, 1])",
+    "end_1.3b_v1.5_baseline": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "primary": {
+        "humaneval_re_exec": 0.1623,
+        "mbpp_re_exec": 0.2093,
+        "humaneval_edit_sim": 0.3771,
+        "mbpp_edit_sim": 0.4135,
+        "github_edit_sim": 0.2190
+      }
+    },
+    "dcbench_1.3b_v1.6_released": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.6",
+      "humaneval_re_exec": 0.2066,
+      "humaneval_edit_sim": 0.4603
+    },
+    "end_1.3b_200k_raw_3seed_mean": {
+      "data": "200,000-pair random draw (seed 0) from LLM4Binary/decompile-bench (5.47% overlap with GitHub2025); seeds 42/43/44",
+      "primary": {
+        "humaneval_re_exec": 0.1598,
+        "mbpp_re_exec": 0.2031,
+        "humaneval_edit_sim": 0.4175,
+        "mbpp_edit_sim": 0.4457,
+        "github_edit_sim": 0.2811
+      },
+      "seeds": {
+        "42": {"humaneval_re_exec": 0.1601, "mbpp_re_exec": 0.2003, "humaneval_edit_sim": 0.4189, "mbpp_edit_sim": 0.4467, "github_edit_sim": 0.2760},
+        "43": {"humaneval_re_exec": 0.1639, "mbpp_re_exec": 0.2141, "humaneval_edit_sim": 0.4173, "mbpp_edit_sim": 0.4460, "github_edit_sim": 0.2840},
+        "44": {"humaneval_re_exec": 0.1555, "mbpp_re_exec": 0.1948, "humaneval_edit_sim": 0.4163, "mbpp_edit_sim": 0.4444, "github_edit_sim": 0.2831}
+      }
+    },
+    "end_1.3b_200k_decontaminated_3seed_mean": {
+      "data": "200,000-pair random draw (seed 0) from LLM4Binary/decompile-bench with 11,568 GitHub2025-matching rows skipped; seeds 42/43/44",
+      "primary": {
+        "humaneval_re_exec": 0.1621,
+        "mbpp_re_exec": 0.2076,
+        "humaneval_edit_sim": 0.4188,
+        "mbpp_edit_sim": 0.4459,
+        "github_edit_sim": 0.2724
+      },
+      "seeds": {
+        "42": {"humaneval_re_exec": 0.1761, "mbpp_re_exec": 0.2151, "humaneval_edit_sim": 0.4220, "mbpp_edit_sim": 0.4483, "github_edit_sim": 0.2690},
+        "43": {"humaneval_re_exec": 0.1540, "mbpp_re_exec": 0.2065, "humaneval_edit_sim": 0.4146, "mbpp_edit_sim": 0.4449, "github_edit_sim": 0.2677},
+        "44": {"humaneval_re_exec": 0.1563, "mbpp_re_exec": 0.2014, "humaneval_edit_sim": 0.4200, "mbpp_edit_sim": 0.4444, "github_edit_sim": 0.2804}
+      }
+    }
+  },
+  "runs": {}
+}
