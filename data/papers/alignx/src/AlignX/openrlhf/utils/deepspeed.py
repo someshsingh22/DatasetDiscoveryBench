@@ -122,7 +122,7 @@ class DeepspeedStrategy(ABC):
 
             AdamOptimizer = DeepSpeedCPUAdam
         else:
-            AdamOptimizer = optim.AdamW  # DDB: runtime image lacks nvcc for DeepSpeed FusedAdam JIT
+            AdamOptimizer = torch.optim.AdamW  # DDB: runtime image lacks nvcc for DeepSpeed FusedAdam JIT
         optim_params = get_optimizer_grouped_parameters(model, kwargs["weight_decay"])
         optim = AdamOptimizer(optim_params, **kwargs)
         return optim
