@@ -128,12 +128,15 @@ def eval_coverage(processed_csv: Path, work: Path, shards: int) -> dict[str, flo
         ok += d
         sl += e * d
         sb += f * d
+    rec = comp + ok
     return {
         "rows_evaluated": n,
+        "rows_with_coverage_record": rec,
         "syntactic_err": syn,
         "compile_err": comp,
         "passing": ok,
-        "compile_pass_rate": (ok / n) if n else 0.0,
+        "compile_pass_rate": (ok / rec) if rec else 0.0,
+        "compile_pass_rate_all": (ok / n) if n else 0.0,
         "line_coverage_passing": (sl / ok) if ok else 0.0,
         "branch_coverage_passing": (sb / ok) if ok else 0.0,
         "line_coverage_all": (sl / n) if n else 0.0,
