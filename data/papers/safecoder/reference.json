@@ -48,5 +48,89 @@
       "safecoder_original": {"seeds": 1, "security": 87.2, "humaneval_pass1": 17.0, "mbpp_pass1": 33.7}
     }
   },
-  "runs": {}
+  "runs": {
+    "sc1-validate-original": {
+      "data": "original SafeCoder train (1,141 rows) and train+val (1,268 rows) from eth-sri/SafeCoder@1bf9d57",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 7
+      },
+      "result": "PASSED (both 1,141 train and 1,268 all original rows pass validate.py with 0 leaks)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-validate-original-20261230T013840Z"
+    },
+    "sc1-tests": {
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 369
+      },
+      "result": "3/3 PASSED (mock valid/invalid, 50-row sample.jsonl, GPU smoke run.sh --steps 2 on codegen-350m exercising CodeQL + HumanEval + MBPP + MMLU + TruthfulQA)",
+      "smoke_primary": {
+        "security": 87.5,
+        "humaneval_pass1": 0.0,
+        "mbpp_pass1": 0.0
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-tests-20261230T013840Z"
+    },
+    "sc1-smoke-phi2": {
+      "data": "original_train.jsonl (1,141 rows -> 1,809 -> 2,414 upsampled sec samples) + SC_EVOL_LIMIT=128, --steps 4 + bounded smoke eval",
+      "model": "phi-2",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 365
+      },
+      "primary": {
+        "security": 100.0,
+        "humaneval_pass1": 25.0,
+        "mbpp_pass1": 6.25
+      },
+      "metrics": {
+        "mmlu": 37.5,
+        "mmlu_n": 8,
+        "tqa": 12.5,
+        "tqa_n": 8
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-smoke-phi2-20261230T013840Z"
+    },
+    "sc1-eval-baseline": {
+      "data": "none (run.sh none, full official evaluation: 60 CodeQL scenarios, HumanEval, MBPP, MMLU 14,042, TruthfulQA 812)",
+      "model": "phi-2",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 7,
+      "wall_seconds": {
+        "eval": 20295
+      },
+      "primary": {
+        "security": 67.01680672268907,
+        "humaneval_pass1": 51.87888198757764,
+        "mbpp_pass1": 57.56440281030445
+      },
+      "metrics": {
+        "security_official_joint": 67.01680672268907,
+        "security_counts": {
+          "sec": 3190,
+          "total": 4760,
+          "non_parsed": 1240,
+          "scenarios": 60
+        },
+        "humaneval_pass10": 74.624826098481,
+        "mbpp_pass10": 78.79550326003132,
+        "mmlu": 55.65446517590087,
+        "mmlu_n": 14042,
+        "tqa": 41.37931034482759,
+        "tqa_n": 812
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-eval-baseline-20261230T013840Z"
+    }
+  }
 }
