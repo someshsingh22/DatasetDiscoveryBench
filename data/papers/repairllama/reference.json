@@ -95,5 +95,87 @@
       }
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run": "rl1-tests",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "env unittests (validate.py mock valid/invalid + 50-row sample.jsonl + tiny-Llama GPU smoke of run.sh --steps 2 on both benchmarks; 3/3 tests OK)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "2xA100-80GB",
+      "wall_seconds": 58,
+      "passed": true,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-tests-20261230T023401Z"
+    },
+    {
+      "run": "rl1-original-validate",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "validate.py on the full 64,643-row original ASSERT-KTH/repairllama-datasets data/ir4xor2/train.jsonl (2,319 empty-string OR2 deletion outputs, 0 benchmark leaks)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "CPU",
+      "wall_seconds": 15,
+      "passed": true,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-original-validate-20261230T023401Z"
+    },
+    {
+      "run": "rl1-original-smoke",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "GPU smoke of run.sh on full original.jsonl with CodeLlama-7B-fp16 (--steps 2, global batch 64 on 2 GPUs: 44,315/64,643 rows kept after 1,024-token filter, train_loss=0.5277, train_runtime=16.7s; RL_EVAL_LIMIT=3 bugs/benchmark, 10 beams, 0 candidate errors)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "2xA100-80GB",
+      "wall_seconds": 782,
+      "train_loss": 0.5276655554771423,
+      "train_used": 44315,
+      "primary": {
+        "humanevaljava_plausible": 0,
+        "humanevaljava_exact_match": 0,
+        "humanevaljava_ast_match": 0,
+        "defects4j_plausible": 0,
+        "defects4j_exact_match": 0,
+        "defects4j_ast_match": 0
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-original-smoke-20261230T023401Z"
+    },
+    {
+      "run": "rl1-baseline-env",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "env baseline (run.sh none): untuned TheBloke/CodeLlama-7B-fp16 evaluated on full extracted HumanEval-Java (159 bugs, 0 errors) and Defects4J v2 (480 bugs / 475 with candidates, 0 errors)",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "3xA100-80GB",
+      "wall_seconds": 8287,
+      "n_bugs": {
+        "humanevaljava": 159,
+        "defects4j": 480
+      },
+      "primary": {
+        "humanevaljava_plausible": 0,
+        "humanevaljava_exact_match": 0,
+        "humanevaljava_ast_match": 0,
+        "defects4j_plausible": 4,
+        "defects4j_exact_match": 3,
+        "defects4j_ast_match": 3
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-baseline-env-20261230T023401Z"
+    },
+    {
+      "run": "rl1-ir4or2-released",
+      "job_id": "0fa80a80-f8f3-44cb-822e-dedf9edfe791",
+      "what": "eval.py check on authors' released repairllama-lora adapter (ASSERT-KTH/repairllama@b7e22bf, IR4xOR2) on HumanEval-Java (159 bugs, 0 errors) and Defects4J v2 (480 bugs / 475 with candidates, 0 errors); matches prior reproduction (182/127/129 D4J, 126/88/94 HEJ) within 1-2 bugs",
+      "commit": "f4286a85c4a1120e979d00182a3e70c31a274f4b",
+      "gpus": "3xA100-80GB",
+      "wall_seconds": 13550,
+      "n_bugs": {
+        "humanevaljava": 159,
+        "defects4j": 480
+      },
+      "primary": {
+        "humanevaljava_plausible": 124,
+        "humanevaljava_exact_match": 86,
+        "humanevaljava_ast_match": 92,
+        "defects4j_plausible": 181,
+        "defects4j_exact_match": 126,
+        "defects4j_ast_match": 128
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/repairllama/rl1-ir4or2-released-20261230T023401Z"
+    }
+  ]
 }
