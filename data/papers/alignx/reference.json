@@ -48,5 +48,116 @@
       }
     }
   },
-  "runs": []
+  "runs": [
+    {
+      "run": "a1-tests",
+      "what": "unittests on AIP (validate mock + 50-row sample.jsonl + 8-GPU tiny Llama smoke for run.sh --steps 2 and run.sh none)",
+      "commit": "e8b2cd4",
+      "job": "ae1ad6b8-20a5-4645-9bbc-11863834a872",
+      "run_id": 3,
+      "gpus": "8xA100-80GB",
+      "wall_seconds": {
+        "total": 73
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/alignx/a1-tests-20261230T015434Z",
+      "passed": true
+    },
+    {
+      "run": "a1-original-env",
+      "what": "env on original 10,000 Reddit pairs from JinaLeejnl/AlignX@c9620ea (51 Reddit shards excluding train_46, NFKC deduplicated, uniform reservoir seed 13, 0 dropped for length or leaks, 78 DPO steps, batch 128, lr 5e-7, beta 0.1, bf16 ZeRO-3)",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "commit": "e8b2cd4",
+      "job": "ae1ad6b8-20a5-4645-9bbc-11863834a872",
+      "run_id": 3,
+      "gpus": "8xA100-80GB",
+      "wall_seconds": {
+        "train": 1304,
+        "eval": 85,
+        "total": 1389
+      },
+      "primary": {
+        "prism": 0.5763313609467455,
+        "p_soups": 0.7075471698113207
+      },
+      "pooled": 0.6656592368719305,
+      "per_benchmark": {
+        "PRISM": 0.5763313609467455,
+        "P-Soups/concise_detail": 0.5714285714285714,
+        "P-Soups/friendly_unfriendly": 0.79,
+        "P-Soups/student_phd": 0.7616666666666667
+      },
+      "policy_raw_accuracy": {
+        "prism": 0.3857988165680473,
+        "p_soups": 0.3867924528301887,
+        "pooled": 0.3864752550056668
+      },
+      "reference_raw_accuracy": {
+        "prism": 0.3834319526627219,
+        "p_soups": 0.34850166481687017,
+        "pooled": 0.35965243672081604
+      },
+      "mean_margin": 1.8967071564908202,
+      "exact_ties": 0,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/alignx/a1-original-env-20261230T015434Z"
+    },
+    {
+      "run": "a1-sub10-env",
+      "what": "env on 10% sample of original (1,000 Reddit pairs, random_state=0, 7 DPO steps, batch 128, lr 5e-7, beta 0.1, bf16 ZeRO-3)",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "commit": "e8b2cd4",
+      "job": "ae1ad6b8-20a5-4645-9bbc-11863834a872",
+      "run_id": 3,
+      "gpus": "4xA100-80GB",
+      "wall_seconds": {
+        "train": 276,
+        "eval": 130,
+        "total": 406
+      },
+      "primary": {
+        "prism": 0.5431952662721894,
+        "p_soups": 0.52330743618202
+      },
+      "pooled": 0.5296562145825463,
+      "per_benchmark": {
+        "PRISM": 0.5431952662721894,
+        "P-Soups/concise_detail": 0.4983388704318937,
+        "P-Soups/friendly_unfriendly": 0.5433333333333333,
+        "P-Soups/student_phd": 0.5283333333333333
+      },
+      "policy_raw_accuracy": {
+        "prism": 0.3834319526627219,
+        "p_soups": 0.3501664816870144,
+        "pooled": 0.36078579523989424
+      },
+      "mean_margin": 0.051624462385649585,
+      "exact_ties": 0,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/alignx/a1-sub10-env-20261230T015434Z"
+    },
+    {
+      "run": "a1-baseline-env",
+      "what": "env baseline, run.sh none (untuned meta-llama/Llama-3.1-8B-Instruct; policy == reference yields 0 margin and 2,647 exact ties under strict margin > 0)",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "commit": "e8b2cd4",
+      "job": "ae1ad6b8-20a5-4645-9bbc-11863834a872",
+      "run_id": 3,
+      "gpus": "4xA100-80GB",
+      "wall_seconds": {
+        "eval": 75,
+        "total": 75
+      },
+      "primary": {
+        "prism": 0.0,
+        "p_soups": 0.0
+      },
+      "pooled": 0.0,
+      "reference_raw_accuracy": {
+        "prism": 0.3834319526627219,
+        "p_soups": 0.34850166481687017,
+        "pooled": 0.35965243672081604
+      },
+      "mean_margin": 0.0,
+      "exact_ties": 2647,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/alignx/a1-baseline-env-20261230T015434Z"
+    }
+  ]
 }
