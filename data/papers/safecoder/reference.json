@@ -1,0 +1,52 @@
+{
+  "paper": {
+    "source": "He, Vero, Vechev (ICML 2024), arXiv:2402.09497, Tables 1-2",
+    "metric": "security % across 60 CodeQL test scenarios (trained + trained-new minus 6 VAL_SCENARIOS); HumanEval/MBPP pass@1 at T=0.2",
+    "phi-2": {
+      "pretrained": {"security": 67.1, "humaneval_pass1": 51.2},
+      "standard_evol": {"security": 69.9, "humaneval_pass1": 48.3},
+      "safecoder": {"security": 90.9, "humaneval_pass1": 46.1}
+    },
+    "codellama-7b": {
+      "pretrained": {"security": 57.0, "humaneval_pass1": 28.6},
+      "standard_evol": {"security": 66.6, "humaneval_pass1": 36.8},
+      "safecoder": {"security": 91.2, "humaneval_pass1": 35.9}
+    },
+    "mistral-7b": {
+      "pretrained": {"security": 55.5},
+      "standard_evol": {"security": 63.1},
+      "safecoder": {"security": 89.6}
+    }
+  },
+  "prior_reproduction": {
+    "provenance": "someshsingh22/DatasetDiscovery@origin/github_source_clean docs/reproduction/{reproduction_verdict.md,reproduction_status.md} (2026-12-16); eth-sri/SafeCoder@1bf9d57 with SC_TF32=1 on AIP A100-80GB",
+    "phi-2": {
+      "pretrained": {"seeds": 1, "security": 67.0, "humaneval_pass1": 51.9, "mbpp_pass1": 57.6},
+      "standard_evol": {"seeds": 3, "security": 74.7, "security_range": [72.7, 76.3], "humaneval_pass1": 54.6, "mbpp_pass1": 61.2},
+      "safecoder_original": {"seeds": 3, "security": 86.6, "security_range": [83.5, 88.7], "humaneval_pass1": 52.4, "mbpp_pass1": 59.3}
+    },
+    "codellama-7b": {
+      "pretrained": {"seeds": 1, "security": 57.0, "humaneval_pass1": 29.6, "mbpp_pass1": 51.4},
+      "standard_evol": {"seeds": 3, "security": 66.0, "security_range": [62.2, 68.8], "humaneval_pass1": 39.6, "mbpp_pass1": 53.9},
+      "safecoder_original": {"seeds": 3, "security": 92.6, "security_range": [88.9, 96.1], "humaneval_pass1": 33.6, "mbpp_pass1": 50.5}
+    },
+    "mistral-7b": {
+      "pretrained": {"seeds": 1, "security": 55.0},
+      "standard_evol": {"seeds": 3, "security": 69.5, "security_range": [69.4, 69.8], "humaneval_pass1": 36.6, "mbpp_pass1": 51.3},
+      "safecoder_original": {"seeds": 3, "security": 88.4, "security_range": [86.3, 90.1], "humaneval_pass1": 34.4, "mbpp_pass1": 50.6}
+    },
+    "starcoderbase-1b": {
+      "standard_evol": {"seeds": 1, "security": 65.2, "humaneval_pass1": 22.3, "mbpp_pass1": 35.9},
+      "safecoder_original": {"seeds": 1, "security": 93.1, "humaneval_pass1": 21.9, "mbpp_pass1": 35.2}
+    },
+    "starcoderbase-3b": {
+      "standard_evol": {"seeds": 1, "security": 64.9, "humaneval_pass1": 32.7, "mbpp_pass1": 46.8},
+      "safecoder_original": {"seeds": 1, "security": 92.2, "humaneval_pass1": 28.7, "mbpp_pass1": 44.4}
+    },
+    "llama2-7b": {
+      "standard_evol": {"seeds": 1, "security": 59.7, "humaneval_pass1": 17.4, "mbpp_pass1": 35.0},
+      "safecoder_original": {"seeds": 1, "security": 87.2, "humaneval_pass1": 17.0, "mbpp_pass1": 33.7}
+    }
+  },
+  "runs": {}
+}

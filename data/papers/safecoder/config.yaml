@@ -1,0 +1,9 @@
+id: safecoder
+title: "Instruction Tuning for Secure Code Generation"
+paper: https://arxiv.org/abs/2402.09497
+code: https://github.com/eth-sri/SafeCoder/tree/1bf9d57b42b785ca1bf5454c040cc9d2d27c4ab5
+# Original training dataset (1,141 rows = 720 sec-desc + 421 sec-new-desc), mixed during training with the authors'
+# fixed general instruction set evol.jsonl (30,087 train / 3,343 val rows from the same pinned commit).
+dataset:
+  - https://raw.githubusercontent.com/eth-sri/SafeCoder/1bf9d57b42b785ca1bf5454c040cc9d2d27c4ab5/data_train_val/train/sec-desc.jsonl
+  - https://raw.githubusercontent.com/eth-sri/SafeCoder/1bf9d57b42b785ca1bf5454c040cc9d2d27c4ab5/data_train_val/train/sec-new-desc.jsonl
