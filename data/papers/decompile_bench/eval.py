@@ -153,9 +153,9 @@ def _es_pair(pair: tuple[str, str]) -> float:
     return float(compute_ES(pair[0], pair[1]))
 
 
-def _mean(xs: list[float]) -> float:
-    xs = [x for x in xs if not math.isnan(x)]
-    return sum(xs) / len(xs) if xs else float("nan")
+def _mean(xs: list[float | None]) -> float | None:
+    vals = [x for x in xs if x is not None and not math.isnan(x)]
+    return sum(vals) / len(vals) if vals else None
 
 
 def _summarise(rows: list[dict], vals: list[float]) -> dict[str, object]:
