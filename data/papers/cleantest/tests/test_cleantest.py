@@ -54,7 +54,7 @@ class TestCleanTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             env = {
                 **os.environ,
-                "MODEL": "hf-internal-testing/tiny-random-LlamaForCausalLM",
+                "MODEL": "Maykeye/TinyLLama-v0",  # hidden_size=64 (bitsandbytes 8-bit requires >=32)
                 "BATCH_SIZE": "2",
                 "GRAD_ACCUM": "1",
                 "SEQ_LENGTH": "128",
