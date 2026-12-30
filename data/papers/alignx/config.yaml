@@ -1,0 +1,8 @@
+id: alignx
+title: "From 1,000,000 Users to Every User: Scaling Up Personalized Preference for User-level Alignment"
+paper: https://arxiv.org/abs/2503.15463
+code: https://github.com/JinaLeejnl/AlignX/tree/7a7279f1e949a5b737cd9e35fc0935a212723097  # src/AlignX/openrlhf
+# 51 Reddit parquet shards (train_00..train_51 excluding train_46 auxiliary non-Reddit shard, 1,225,988 rows total).
+# Direct-profile PBA uses "Demographic Information" as profile; AIP validation uses a uniform 10,000-pair sample
+# (seed 13, NFKC deduplicated, <= 8192 tokens) matching the verified DPO protocol.
+dataset: https://huggingface.co/datasets/JinaLeejnl/AlignX/tree/c9620eabb0798af49607d0d73935a70a36cfc6e5

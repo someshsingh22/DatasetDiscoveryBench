@@ -1,0 +1,26 @@
+[project]
+name = "alignx-env"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [  # authors' OpenRLHF 0.5.1 + verified AlignX runtime versions
+    "accelerate==1.0.1",
+    "datasets==2.21.0",
+    "deepspeed==0.15.0",
+    "einops==0.8.0",
+    "huggingface-hub==0.26.2",
+    "numpy==1.26.4",
+    "packaging>=24.0",
+    "pandas==2.2.3",
+    "peft==0.13.2",
+    "pyarrow==17.0.0",
+    "safetensors==0.4.5",
+    "setuptools<82",  # deepspeed imports torch.utils.cpp_extension -> setuptools
+    "tokenizers==0.20.3",
+    "torch==2.4.1",
+    "tqdm>=4.66",
+    "transformers==4.46.1",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["src"]
