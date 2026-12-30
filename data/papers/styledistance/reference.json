@@ -59,5 +59,102 @@
       }
     }
   },
-  "runs": {}
+  "runs": {
+    "sd1-tests": {
+      "commit": "2dc06cf",
+      "job": "f1cb42a3-7cac-4975-9630-48197841d843",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 770
+      },
+      "result": "3/3 passed (validate on mock + 50 sampled original rows, run.sh --steps 2 GPU smoke with all 3 benchmarks)"
+    },
+    "sd1-baseline-env": {
+      "data": "none (untuned FacebookAI/roberta-base with mean pooling)",
+      "model": "FacebookAI/roberta-base@e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "commit": "2dc06cf",
+      "job": "f1cb42a3-7cac-4975-9630-48197841d843",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "eval": 664
+      },
+      "primary": {
+        "stel_accuracy": 0.92,
+        "stel_or_content_accuracy": 0.04,
+        "synthstel_stel_accuracy": 0.931944,
+        "synthstel_soc_accuracy": 0.045,
+        "av_public_roc_auc": 0.63653
+      },
+      "pan_11_15_mean_roc_auc": 0.589471
+    },
+    "sd1-released": {
+      "data": "authors' released StyleDistance/styledistance checkpoint, not retrained",
+      "model": "StyleDistance/styledistance@f82c484175a4b7354847c82d67494b3f1b987996",
+      "commit": "2dc06cf",
+      "job": "f1cb42a3-7cac-4975-9630-48197841d843",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "eval": 415
+      },
+      "primary": {
+        "stel_accuracy": 0.904286,
+        "stel_or_content_accuracy": 0.25,
+        "synthstel_stel_accuracy": 0.939722,
+        "synthstel_soc_accuracy": 0.740278,
+        "av_public_roc_auc": 0.684237
+      },
+      "pan_11_15_mean_roc_auc": 0.635019,
+      "pan_per_year_roc_auc": {
+        "pan11": 0.6187,
+        "pan13": 0.675,
+        "pan14": 0.5804,
+        "pan15": 0.666
+      }
+    },
+    "sd1-sub10-env": {
+      "data": "10% row sample of cleaned original (20,693 natural -> 37,248 mixed train / 4,138 dev, random_state=0), early-stopped epoch 9 (best epoch 8 dev_loss=0.073067)",
+      "model": "FacebookAI/roberta-base@e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "commit": "2dc06cf",
+      "job": "f1cb42a3-7cac-4975-9630-48197841d843",
+      "run_id": 2,
+      "gpus": 2,
+      "wall_seconds": {
+        "train": 3692,
+        "eval": 670,
+        "total": 4362
+      },
+      "primary": {
+        "stel_accuracy": 0.87,
+        "stel_or_content_accuracy": 0.272857,
+        "synthstel_stel_accuracy": 0.815278,
+        "synthstel_soc_accuracy": 0.541528,
+        "av_public_roc_auc": 0.672427
+      },
+      "pan_11_15_mean_roc_auc": 0.683798
+    },
+    "sd1-original-env": {
+      "data": "cleaned original AnnaWegmann/StyleEmbeddingData train (206,933 natural -> 372,480 mixed train / 41,386 dev), early-stopped epoch 3 (best epoch 2 dev_loss=0.061558)",
+      "model": "FacebookAI/roberta-base@e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "commit": "2dc06cf",
+      "job": "f1cb42a3-7cac-4975-9630-48197841d843",
+      "run_id": 2,
+      "gpus": 4,
+      "wall_seconds": {
+        "train": 6390,
+        "eval": 667,
+        "total": 7057
+      },
+      "primary": {
+        "stel_accuracy": 0.88,
+        "stel_or_content_accuracy": 0.248571,
+        "synthstel_stel_accuracy": 0.858056,
+        "synthstel_soc_accuracy": 0.613472,
+        "av_public_roc_auc": 0.677471
+      },
+      "pan_11_15_mean_roc_auc": 0.604929
+    }
+  }
 }
