@@ -1,0 +1,16 @@
+id: cleantest
+title: "Less Is More: On the Importance of Data Quality for Unit Test Generation"
+paper: https://arxiv.org/abs/2502.14212
+# Authors' replication package (CC-BY 4.0, Zenodo 15347368; mirrored on HF at ManaswiSingh2006/PrivateDatasets/cleantest):
+#   src/cleantest/{run_gen_llama.py,merge_peft_adapters_codellama.py,inference_m2t_llama.py,
+#                  inference_m2t_llama_bug.py,result_preprocess.py,run_evaluation_d4j.py,
+#                  eval_bug_detection_fm.py}
+#   external_eval_data/{modified_14projects_tests_d4j.csv,
+#                       trigger_bug_fm_all_projects_d4j_processed_final.csv.gz}
+# Evaluation requires Defects4J v2.0.1 (rjust/defects4j@v2.0.1), Java 8, Perl (DBI + DBD::CSV), bzip2, and
+# EvoSuite test-suite archives (D4J_HOME, D4J_TESTS_BUGGY, D4J_DEFECT_TEST).
+code: https://zenodo.org/records/15347368
+# dataset.zip -> dataset/training_dataset/{all_dataset/all_train.csv, filter_dataset/filter_train.csv}
+# (624,022 raw Methods2Test pairs / 469,174 CleanTest-filtered pairs; rows holding a leaked Defects4J
+# benchmark 8-gram are dropped before validation, leaving 609,775 original / 460,238 filtered rows).
+dataset: https://zenodo.org/records/15347368/files/dataset.zip/content

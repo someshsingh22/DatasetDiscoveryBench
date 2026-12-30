@@ -1,0 +1,65 @@
+{
+  "paper": {
+    "citation": "Zhang et al., 'Less Is More: On the Importance of Data Quality for Unit Test Generation', FSE 2025 (arXiv 2502.14212)",
+    "model": "codellama/CodeLlama-7b-hf",
+    "dataset": "Methods2Test -> Defects4J (14 projects: 1,440 coverage rows, 832 bug-detection trigger methods)",
+    "tables": {
+      "origin_table6_table7": {
+        "compile_pass_rate": 0.3111,
+        "line_coverage": 0.1764,
+        "branch_coverage": 0.1241,
+        "bugs_detected": 14,
+        "syntactic_correctness": 0.8126,
+        "codebleu": 0.1595
+      },
+      "only_syntactic_filter_table7": {
+        "compile_pass_rate": 0.2955,
+        "line_coverage": 0.191,
+        "branch_coverage": 0.1339,
+        "bugs_detected": 14,
+        "syntactic_correctness": 0.9103,
+        "codebleu": 0.1568
+      },
+      "syntactic_and_relevance_table7": {
+        "compile_pass_rate": 0.3696,
+        "line_coverage": 0.227,
+        "branch_coverage": 0.153,
+        "bugs_detected": 15,
+        "syntactic_correctness": 0.8953,
+        "codebleu": 0.1608
+      },
+      "all_filter_table6_table7": {
+        "compile_pass_rate": 0.3333,
+        "line_coverage": 0.2276,
+        "branch_coverage": 0.1594,
+        "bugs_detected": 17,
+        "syntactic_correctness": 0.9198,
+        "codebleu": 0.1656
+      }
+    }
+  },
+  "runs": {
+    "repro-released-origin-eval": {
+      "provenance": "DatasetDiscovery origin/github_source_clean:docs/reproduction/reproduction_verdict.md (16 Dec 2026); authors' released Origin generated tests scored with authors' run_evaluation_d4j.py on regenerated Defects4J v2.0.1 EvoSuite suites",
+      "data": "authors' released Origin generated tests (result.zip, 747 rows -> 43 rows with coverage record, 14 passing)",
+      "model": "authors' released CodeLlama-7B Origin outputs (eval-only calibration)",
+      "primary": {
+        "compile_pass_rate": 0.3256,
+        "line_coverage": 0.1748,
+        "branch_coverage": 0.1242
+      },
+      "note": "Same 14 passing tests as paper (14/45 = 31.11% vs 14/43 = 32.56%); line (17.48 vs 17.64) and branch (12.42 vs 12.41) coverage match within 0.16 pp"
+    },
+    "repro-released-syn-only-eval": {
+      "provenance": "DatasetDiscovery origin/github_source_clean:docs/reproduction/reproduction_verdict.md (16 Dec 2026); authors' released Only Syntactic Filter generated tests scored on the same setup",
+      "data": "authors' released Only Syntactic Filter generated tests (result.zip, 747 rows -> 42 rows with coverage record, 13 passing)",
+      "model": "authors' released CodeLlama-7B Only Syntactic Filter outputs (eval-only calibration)",
+      "primary": {
+        "compile_pass_rate": 0.3095,
+        "line_coverage": 0.1892,
+        "branch_coverage": 0.1339
+      },
+      "note": "Same 13 passing tests as paper (13/44 = 29.55% vs 13/42 = 30.95%); line (18.92 vs 19.10) and branch (13.39 vs 13.39) coverage match within 0.18 pp"
+    }
+  }
+}
