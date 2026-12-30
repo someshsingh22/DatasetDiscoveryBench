@@ -6,7 +6,7 @@ dependencies = [  # verified authors' CleanTest environment (PLAN.md S0 / cleant
     "accelerate==0.27.2",
     "bitsandbytes==0.43.0",
     "datasets==2.18.0",
-    "huggingface-hub==0.21.4",
+    "huggingface-hub==0.26.3",  # 0.21.4 rejects Hub API's new SafeTensorsInfo.totalFileSize field
     "numpy<2",
     "pandas==2.2.3",
     "peft==0.9.0",
