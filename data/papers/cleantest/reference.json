@@ -1,0 +1,160 @@
+{
+  "paper": {
+    "citation": "Zhang et al., 'Less Is More: On the Importance of Data Quality for Unit Test Generation', FSE 2025 (arXiv 2502.14212)",
+    "model": "codellama/CodeLlama-7b-hf",
+    "dataset": "Methods2Test -> Defects4J (14 projects: 1,440 coverage rows, 832 bug-detection trigger methods)",
+    "tables": {
+      "origin_table6_table7": {
+        "compile_pass_rate": 0.3111,
+        "line_coverage": 0.1764,
+        "branch_coverage": 0.1241,
+        "bugs_detected": 14,
+        "syntactic_correctness": 0.8126,
+        "codebleu": 0.1595
+      },
+      "only_syntactic_filter_table7": {
+        "compile_pass_rate": 0.2955,
+        "line_coverage": 0.191,
+        "branch_coverage": 0.1339,
+        "bugs_detected": 14,
+        "syntactic_correctness": 0.9103,
+        "codebleu": 0.1568
+      },
+      "syntactic_and_relevance_table7": {
+        "compile_pass_rate": 0.3696,
+        "line_coverage": 0.227,
+        "branch_coverage": 0.153,
+        "bugs_detected": 15,
+        "syntactic_correctness": 0.8953,
+        "codebleu": 0.1608
+      },
+      "all_filter_table6_table7": {
+        "compile_pass_rate": 0.3333,
+        "line_coverage": 0.2276,
+        "branch_coverage": 0.1594,
+        "bugs_detected": 17,
+        "syntactic_correctness": 0.9198,
+        "codebleu": 0.1656
+      }
+    }
+  },
+  "runs": {
+    "repro-released-origin-eval": {
+      "provenance": "DatasetDiscovery origin/github_source_clean:docs/reproduction/reproduction_verdict.md (16 Dec 2026); authors' released Origin generated tests scored with authors' run_evaluation_d4j.py on regenerated Defects4J v2.0.1 EvoSuite suites",
+      "data": "authors' released Origin generated tests (result.zip, 747 rows -> 43 rows with coverage record, 14 passing)",
+      "model": "authors' released CodeLlama-7B Origin outputs (eval-only calibration)",
+      "primary": {
+        "compile_pass_rate": 0.3256,
+        "line_coverage": 0.1748,
+        "branch_coverage": 0.1242
+      },
+      "note": "Same 14 passing tests as paper (14/45 = 31.11% vs 14/43 = 32.56%); line (17.48 vs 17.64) and branch (12.42 vs 12.41) coverage match within 0.16 pp"
+    },
+    "repro-released-syn-only-eval": {
+      "provenance": "DatasetDiscovery origin/github_source_clean:docs/reproduction/reproduction_verdict.md (16 Dec 2026); authors' released Only Syntactic Filter generated tests scored on the same setup",
+      "data": "authors' released Only Syntactic Filter generated tests (result.zip, 747 rows -> 42 rows with coverage record, 13 passing)",
+      "model": "authors' released CodeLlama-7B Only Syntactic Filter outputs (eval-only calibration)",
+      "primary": {
+        "compile_pass_rate": 0.3095,
+        "line_coverage": 0.1892,
+        "branch_coverage": 0.1339
+      },
+      "note": "Same 13 passing tests as paper (13/44 = 29.55% vs 13/42 = 30.95%); line (18.92 vs 19.10) and branch (13.39 vs 13.39) coverage match within 0.18 pp"
+    },
+    "ct1-validate-original": {
+      "data": "authors' all_train.csv (624,022 raw -> 609,775 decontaminated rows, 14,247 rows dropped across 701 leaked Defects4J benchmark 8-grams)",
+      "commit": "23f26f1",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 4,
+      "wall_seconds": {
+        "total": 27
+      },
+      "result": "PASSED (validate.py exit 0)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct1-validate-original-20261230T030142Z"
+    },
+    "ct1-validate-filtered": {
+      "data": "authors' filter_train.csv (469,174 raw -> 460,238 decontaminated rows, 8,936 rows dropped across 457 leaked Defects4J benchmark 8-grams)",
+      "commit": "23f26f1",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 4,
+      "wall_seconds": {
+        "total": 20
+      },
+      "result": "PASSED (validate.py exit 0)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct1-validate-filtered-20261230T030142Z"
+    },
+    "ct1-smoke-codellama": {
+      "data": "tests/sample.csv (50 rows), --steps 2, BATCH_SIZE=4, GRAD_ACCUM=2, EVAL_LIMIT=8",
+      "model": "codellama/CodeLlama-7b-hf",
+      "commit": "23f26f1",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 4,
+      "gpus": 3,
+      "wall_seconds": {
+        "total": 181
+      },
+      "train_losses": [
+        1.1383,
+        1.1294
+      ],
+      "primary": {
+        "compile_pass_rate": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "bugs_detected": 0
+      },
+      "result": "PASSED (3-GPU 8-bit LoRA DDP train + merge + sharded inference + Defects4J coverage/bugdet eval)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct1-smoke-codellama-20261230T030142Z"
+    },
+    "ct1-env-baseline": {
+      "data": "none (untuned base model, full 1,440 coverage + 832 bug-detection Defects4J rows)",
+      "model": "codellama/CodeLlama-7b-hf",
+      "commit": "23f26f1",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 4,
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 4506
+      },
+      "primary": {
+        "compile_pass_rate": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "bugs_detected": 1
+      },
+      "coverage_rows_evaluated": 717,
+      "bugdet_rows_evaluated": 832,
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct1-env-baseline-20261230T030142Z"
+    },
+    "ct2-tests": {
+      "commit": "9628130",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 5,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 117
+      },
+      "result": "3/3 passed (validate mock valid/invalid + 50 sampled rows + run.sh --steps 2 smoke on Maykeye/TinyLLama-v0)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct2-tests-20261230T044537Z"
+    },
+    "ct2-eval-released": {
+      "data": "authors' released CodeLlama-7B filtered outputs (result.zip: d4j_fm_codellama_all_filter_nosmell_greedy_processed.csv, 746 rows -> 53 with coverage record, 18 passing, 35 compile errors)",
+      "model": "authors' released CodeLlama-7B outputs (eval.py --from-csv, 12 CPU shards)",
+      "commit": "9628130",
+      "job": "882b0d96-24b0-4a95-b7d9-f4bae2727558",
+      "run_id": 5,
+      "gpus": 0,
+      "wall_seconds": {
+        "eval": 646
+      },
+      "primary": {
+        "compile_pass_rate": 0.339623,
+        "line_coverage": 0.184281,
+        "branch_coverage": 0.127645,
+        "bugs_detected": 0
+      },
+      "note": "Identical to the 6th decimal across Run 4 (ct1-eval-released, 644s) and Run 5 (ct2-eval-released, 646s); confirms non-zero compile-pass/line/branch coverage through eval.py vs 0.0 untuned baseline",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/cleantest/ct2-eval-released-20261230T044537Z"
+    }
+  }
+}

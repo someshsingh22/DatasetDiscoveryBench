@@ -1,0 +1,37 @@
+[project]
+name = "cleantest-env"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [  # verified authors' CleanTest environment (PLAN.md S0 / cleantest.sh)
+    "accelerate==0.27.2",
+    "bitsandbytes==0.43.0",
+    "datasets==2.18.0",
+    "huggingface-hub==0.26.3",  # 0.21.4 rejects Hub API's new SafeTensorsInfo.totalFileSize field
+    "numpy<2",
+    "pandas==2.2.3",
+    "peft==0.9.0",
+    "protobuf<5",
+    "pyarrow==16.1.0",  # pyarrow 21+ breaks datasets 2.18 (PyExtensionType removed)
+    "safetensors==0.4.2",
+    "scipy",
+    "sentencepiece==0.2.0",
+    "setuptools<82",
+    "tokenizers==0.15.2",
+    "torch==2.5.1",
+    "tqdm",
+    "transformers==4.38.2",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu121", marker = "sys_platform == 'linux'" },  # bitsandbytes 0.43.0 bundles cu121 (not cu124)
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["src"]
