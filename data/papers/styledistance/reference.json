@@ -1,0 +1,63 @@
+{
+  "paper": {
+    "source": "Patel et al., NAACL 2025 (https://aclanthology.org/2025.naacl-long.436/)",
+    "table3_full_stel": {
+      "roberta_base": {
+        "stel_avg": 0.90,
+        "stel_or_content_avg": 0.05
+      },
+      "wegmann_2022": {
+        "stel_avg": 0.77,
+        "stel_or_content_avg": 0.22
+      },
+      "styledistance": {
+        "stel_avg": 0.87,
+        "stel_or_content_avg": 0.29
+      },
+      "styledistance_synth": {
+        "stel_avg": 0.76,
+        "stel_or_content_avg": 0.31
+      }
+    },
+    "table5_synthstel_probing": {
+      "wegmann_2022": {
+        "stel": 0.76,
+        "stel_or_content": 0.25
+      }
+    },
+    "table6_pan_av_roc_auc": {
+      "wegmann_2022": {
+        "pan11": 0.65,
+        "pan13": 0.39,
+        "pan14": 0.57,
+        "pan15": 0.63,
+        "avg": 0.56
+      },
+      "styledistance": {
+        "pan11": 0.62,
+        "pan13": 0.68,
+        "pan14": 0.58,
+        "pan15": 0.67,
+        "avg": 0.64
+      }
+    },
+    "v1_public_suite_saved": {
+      "note": "Verified saved V1 results on the public evaluation suite from experiments/styledistance/README.md (DatasetDiscovery@dev_sql)",
+      "original_mixed_reference": {
+        "stel_accuracy": 0.890000,
+        "stel_or_content_accuracy": 0.238571,
+        "synthstel_stel_accuracy": 0.858611,
+        "synthstel_soc_accuracy": 0.619583,
+        "av_public_roc_auc": 0.699083
+      },
+      "autodata_v1": {
+        "stel_accuracy": 0.880000,
+        "stel_or_content_accuracy": 0.271429,
+        "synthstel_stel_accuracy": 0.841944,
+        "synthstel_soc_accuracy": 0.562083,
+        "av_public_roc_auc": 0.673496
+      }
+    }
+  },
+  "runs": {}
+}
