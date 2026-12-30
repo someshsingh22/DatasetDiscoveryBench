@@ -1,0 +1,52 @@
+{
+  "paper": {
+    "source": "Li et al., arXiv:2503.15463, Table 3: Alignment accuracy (%) on PRISM (845 pairs) and P-SOUPS (1,802 pairs). The paper evaluates history-derived 90-D PBA profiles (and ICA few-shot history) on 7% (91,918) and 100% (1,311,622) of AlignX. The direct-profile 10K PBA protocol below (Llama-3.1-8B-Instruct, 10,000 Reddit pairs, 1 epoch, batch 128, lr 5e-7, beta 0.1, seed 13, strict reference-relative margin > 0) matches DatasetDiscovery experiments/alignx.",
+    "table_3_alignment_accuracy": {
+      "Llama-3-8B-Instruct (baseline)": {
+        "prism": 0.4438,
+        "p_soups": 0.4944
+      },
+      "AlignXpert_PBA (7%, 91,918)": {
+        "prism": 0.5243,
+        "p_soups": 0.7659
+      },
+      "AlignXpert_PBA (100%, 1,311,622)": {
+        "prism": 0.5586,
+        "p_soups": 0.8169
+      },
+      "AlignXpert_ICA (7%, 91,918)": {
+        "prism": 0.7669,
+        "p_soups": 0.7654
+      },
+      "AlignXpert_ICA (100%, 1,311,622)": {
+        "prism": 0.6817,
+        "p_soups": 0.6333
+      }
+    },
+    "historical_direct_profile_10k": {
+      "source": "DatasetDiscovery experiments/alignx/results/{original,comparison}.json (Llama-3.1-8B-Instruct, 10,000 Reddit pairs, 1 epoch, batch 128, lr 5e-7, beta 0.1, seed 13, strict reference-relative alignment accuracy)",
+      "original_10k": {
+        "prism": 0.6,
+        "p_soups": 0.7042175360710322,
+        "pooled": 0.6709482432942955,
+        "per_benchmark": {
+          "PRISM": 0.6,
+          "P-Soups/concise_detail": 0.6029900332225914,
+          "P-Soups/friendly_unfriendly": 0.7183333333333334,
+          "P-Soups/student_phd": 0.7916666666666666
+        },
+        "reference_raw_accuracy": {
+          "prism": 0.3834319526627219,
+          "p_soups": 0.35127635960044395,
+          "pooled": 0.36154136758594635
+        }
+      },
+      "autodata_10k": {
+        "prism": 0.47692307692307695,
+        "p_soups": 0.718645948945616,
+        "pooled": 0.6414809217982622
+      }
+    }
+  },
+  "runs": []
+}
