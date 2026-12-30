@@ -56,8 +56,10 @@ class TestDecompileBench(unittest.TestCase):
 
     def test_run_sh(self):
         with tempfile.TemporaryDirectory() as out:
+            smoke_sub = Path(out, "smoke_sub.jsonl")
+            smoke_sub.write_text(SAMPLE.read_text(encoding="utf-8") * 3, encoding="utf-8")  # 150 rows > 2 * batch 64
             env = {**os.environ, "MODEL": "HuggingFaceTB/SmolLM2-135M", "EVAL_LIMIT": "16"}
-            subprocess.run(["bash", ENV / "run.sh", SAMPLE, out, "--steps", "2"], env=env, check=True)
+            subprocess.run(["bash", ENV / "run.sh", smoke_sub, out, "--steps", "2"], env=env, check=True)
             scores = json.loads(Path(out, "scores.json").read_text(encoding="utf-8"))
         expected_primary = {
             "humaneval_re_exec",

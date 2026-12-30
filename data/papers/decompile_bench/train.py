@@ -90,8 +90,9 @@ def prepare(sub_path: str, model: str, out_dir: str, n_gpus: int, extra: list[st
 
 
 def check(model_dir: str) -> None:
-    """Asserts that training logged at least one finite non-zero loss."""
+    """Asserts that training ran at least one optimizer step and logged finite non-zero loss."""
     state = json.loads(Path(model_dir, "trainer_state.json").read_text(encoding="utf-8"))
+    assert state.get("global_step", 0) > 0, f"no optimizer steps completed in {model_dir}/trainer_state.json"
     losses = [entry["loss"] for entry in state.get("log_history", []) if "loss" in entry]
     assert losses, f"no training loss entries in {model_dir}/trainer_state.json"
     assert all(math.isfinite(x) and x > 0 for x in losses), f"non-finite or zero training loss: {losses[:10]}"
