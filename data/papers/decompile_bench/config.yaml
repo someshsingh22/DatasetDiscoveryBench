@@ -1,0 +1,13 @@
+id: decompile_bench
+title: "Decompile-Bench: Million-Scale Binary-Source Function Pairs for Real-World Binary Decompilation"
+paper: https://arxiv.org/abs/2505.12668
+# Evaluation (vLLM greedy decoding, edit similarity, re-executability) and training recipe
+# (LLaMA-Factory full SFT, lr 5e-6, cosine, warmup 0.025, cutoff 4096, global batch 64, 1 epoch, bf16)
+# from albertan017/LLM4Decompile@85b364bf093eb2ee4f3687cfe38a203fca89f23e.
+code: https://github.com/albertan017/LLM4Decompile/tree/85b364bf093eb2ee4f3687cfe38a203fca89f23e
+base_model: https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v1.5
+released_model: https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v1.6
+# Decompile-Bench training corpus (2,233,092 pairs; revision 4b708c2211cd7d4af403675db56322aa4ed7050c)
+dataset: https://huggingface.co/datasets/LLM4Binary/decompile-bench
+# Decompile-Bench-Eval (HumanEval, MBPP, GitHub2025; revision b9271fae3c556e46948559f4176ffa6f8b4f9491)
+benchmark: https://huggingface.co/datasets/LLM4Binary/decompile-eval

@@ -1,0 +1,163 @@
+{
+  "paper": {
+    "source": "Tan et al., Decompile-Bench (arXiv 2505.12668), Tables 1 and 3 (converted from percent to [0, 1], unweighted mean over O0..O3)",
+    "ida": {
+      "humaneval_re_exec": 0.1822,
+      "mbpp_re_exec": 0.2449,
+      "humaneval_edit_sim": 0.2115,
+      "mbpp_edit_sim": 0.2318,
+      "github_edit_sim": 0.1975
+    },
+    "end_1.3b_v1.5": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "humaneval_re_exec": 0.1622,
+      "mbpp_re_exec": 0.2054,
+      "humaneval_edit_sim": 0.3834,
+      "mbpp_edit_sim": 0.4041,
+      "github_edit_sim": 0.2157
+    },
+    "dcbench_1.3b_v1.6": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.6",
+      "note": "trained by authors on 10% (~200k pairs) of Decompile-Bench",
+      "humaneval_re_exec": 0.2089,
+      "mbpp_re_exec": 0.2493,
+      "humaneval_edit_sim": 0.4622,
+      "mbpp_edit_sim": 0.4928,
+      "github_edit_sim": 0.2951
+    },
+    "dcbench_6.7b_v1.6": {
+      "model": "LLM4Binary/llm4decompile-6.7b-v1.6",
+      "humaneval_re_exec": 0.3948,
+      "mbpp_re_exec": 0.4367,
+      "humaneval_edit_sim": 0.5472,
+      "mbpp_edit_sim": 0.5670,
+      "github_edit_sim": 0.3279
+    }
+  },
+  "prior_reproduction": {
+    "source": "someshsingh22/DatasetDiscovery@github_source_clean docs/reproduction/{reproduction_verdict.md,full_reproduction_tables.md} (converted from percent to [0, 1])",
+    "end_1.3b_v1.5_baseline": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "primary": {
+        "humaneval_re_exec": 0.1623,
+        "mbpp_re_exec": 0.2093,
+        "humaneval_edit_sim": 0.3771,
+        "mbpp_edit_sim": 0.4135,
+        "github_edit_sim": 0.2190
+      }
+    },
+    "dcbench_1.3b_v1.6_released": {
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.6",
+      "humaneval_re_exec": 0.2066,
+      "humaneval_edit_sim": 0.4603
+    },
+    "end_1.3b_200k_raw_3seed_mean": {
+      "data": "200,000-pair random draw (seed 0) from LLM4Binary/decompile-bench (5.47% overlap with GitHub2025); seeds 42/43/44",
+      "primary": {
+        "humaneval_re_exec": 0.1598,
+        "mbpp_re_exec": 0.2031,
+        "humaneval_edit_sim": 0.4175,
+        "mbpp_edit_sim": 0.4457,
+        "github_edit_sim": 0.2811
+      },
+      "seeds": {
+        "42": {"humaneval_re_exec": 0.1601, "mbpp_re_exec": 0.2003, "humaneval_edit_sim": 0.4189, "mbpp_edit_sim": 0.4467, "github_edit_sim": 0.2760},
+        "43": {"humaneval_re_exec": 0.1639, "mbpp_re_exec": 0.2141, "humaneval_edit_sim": 0.4173, "mbpp_edit_sim": 0.4460, "github_edit_sim": 0.2840},
+        "44": {"humaneval_re_exec": 0.1555, "mbpp_re_exec": 0.1948, "humaneval_edit_sim": 0.4163, "mbpp_edit_sim": 0.4444, "github_edit_sim": 0.2831}
+      }
+    },
+    "end_1.3b_200k_decontaminated_3seed_mean": {
+      "data": "200,000-pair random draw (seed 0) from LLM4Binary/decompile-bench with 11,568 GitHub2025-matching rows skipped; seeds 42/43/44",
+      "primary": {
+        "humaneval_re_exec": 0.1621,
+        "mbpp_re_exec": 0.2076,
+        "humaneval_edit_sim": 0.4188,
+        "mbpp_edit_sim": 0.4459,
+        "github_edit_sim": 0.2724
+      },
+      "seeds": {
+        "42": {"humaneval_re_exec": 0.1761, "mbpp_re_exec": 0.2151, "humaneval_edit_sim": 0.4220, "mbpp_edit_sim": 0.4483, "github_edit_sim": 0.2690},
+        "43": {"humaneval_re_exec": 0.1540, "mbpp_re_exec": 0.2065, "humaneval_edit_sim": 0.4146, "mbpp_edit_sim": 0.4449, "github_edit_sim": 0.2677},
+        "44": {"humaneval_re_exec": 0.1563, "mbpp_re_exec": 0.2014, "humaneval_edit_sim": 0.4200, "mbpp_edit_sim": 0.4444, "github_edit_sim": 0.2804}
+      }
+    }
+  },
+  "runs": {
+    "d1-validate-original": {
+      "data": "200K random draw (seed 0) from LLM4Binary/decompile-bench@4b708c22, decontaminated against HumanEval/MBPP/GitHub2025 (198,334 rows kept; dropped 0 empty, 1,429 asm>30K chars, 11,210 single-row contam, 1,666 multi-row union contam)",
+      "commit": "b21d681",
+      "job": "b2921576-1ded-4104-9506-4f80c0542386",
+      "run_id": 1,
+      "gpus": 0,
+      "wall_seconds": {
+        "total": 21
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/decompile_bench/d1-validate-original-20261230T013107Z",
+      "result": "PASSED (validate.py exit 0 on 198,334 decontaminated original rows)"
+    },
+    "d1-smoke-original": {
+      "data": "500-row slice of decontaminated original draw; --steps 4, EVAL_LIMIT=16",
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "commit": "b21d681",
+      "job": "b2921576-1ded-4104-9506-4f80c0542386",
+      "run_id": 1,
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 210
+      },
+      "train_losses": [1.1038, 1.0154, 0.9784, 1.2191],
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/decompile_bench/d1-smoke-original-20261230T013107Z",
+      "result": "PASSED (4-GPU DeepSpeed ZeRO-2 full SFT on 1.3B, 4 finite positive loss steps, train.py check + vLLM + gcc/g++ eval)"
+    },
+    "d1-env-baseline": {
+      "data": "none (run.sh none)",
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.5",
+      "commit": "b21d681",
+      "job": "b2921576-1ded-4104-9506-4f80c0542386",
+      "run_id": 1,
+      "gpus": 4,
+      "wall_seconds": {
+        "eval": 2174
+      },
+      "primary": {
+        "humaneval_re_exec": 0.16768,
+        "mbpp_re_exec": 0.21022,
+        "humaneval_edit_sim": 0.37842,
+        "mbpp_edit_sim": 0.41190,
+        "github_edit_sim": 0.21905
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/decompile_bench/d1-env-baseline-20261230T013107Z"
+    },
+    "d1-released-dcbench1.3b": {
+      "data": "authors' released DCBench-1.3b v1.6 checkpoint (trained on 10% of Decompile-Bench), run.sh none",
+      "model": "LLM4Binary/llm4decompile-1.3b-v1.6",
+      "commit": "b21d681",
+      "job": "b2921576-1ded-4104-9506-4f80c0542386",
+      "run_id": 1,
+      "gpus": 4,
+      "wall_seconds": {
+        "eval": 1664
+      },
+      "primary": {
+        "humaneval_re_exec": 0.21646,
+        "mbpp_re_exec": 0.25308,
+        "humaneval_edit_sim": 0.46094,
+        "mbpp_edit_sim": 0.49513,
+        "github_edit_sim": 0.30179
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/decompile_bench/d1-released-dcbench1.3b-20261230T013107Z"
+    },
+    "d3-tests": {
+      "commit": "7cecf0b",
+      "job": "b2921576-1ded-4104-9506-4f80c0542386",
+      "run_id": 3,
+      "gpus": 4,
+      "wall_seconds": {
+        "total": 171
+      },
+      "train_losses": [1.6392, 1.6569],
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/decompile_bench/d3-tests-20261230T022400Z",
+      "result": "3/3 passed (validate on mock + contamination across HumanEval/MBPP/GitHub2025 + 50-row sample.jsonl; run.sh --steps 2 GPU smoke with HuggingFaceTB/SmolLM2-135M, EVAL_LIMIT=16)"
+    }
+  }
+}
