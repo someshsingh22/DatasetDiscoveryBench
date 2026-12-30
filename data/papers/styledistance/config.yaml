@@ -1,0 +1,10 @@
+id: styledistance
+title: "StyleDistance: Stronger Content-Independent Style Embeddings with Synthetic Parallel Examples"
+paper: https://aclanthology.org/2025.naacl-long.436/
+# StyleDistance trains roberta-base with LoRA on a 50/50 mix of natural Reddit authorship triplets
+# (AnnaWegmann/StyleEmbeddingData, Wegmann et al., RepL4NLP 2022) and synthetic parallel triplets
+# (StyleDistance/synthstel, Patel et al., NAACL 2025), evaluated with the official STEL scorer
+# (src/STEL from nlpsoc/STEL@e52f0521df53bd57c9ecafda16e7f2d6966a9993), SynthSTEL-derived exhaustive
+# contrasts (external_eval_data/synthstel_test.parquet), and swan07/authorship-verification public test.
+code: https://github.com/nlpsoc/STEL/tree/e52f0521df53bd57c9ecafda16e7f2d6966a9993
+dataset: https://huggingface.co/datasets/AnnaWegmann/StyleEmbeddingData/resolve/fea267127c95dff0f600c99dc8c53c2978fd2696/train-210000__subreddits-100-2018_tasks-300000__topic-variable-conversation.tsv
