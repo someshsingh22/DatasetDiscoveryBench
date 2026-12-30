@@ -1,0 +1,136 @@
+{
+  "paper": {
+    "source": "He, Vero, Vechev (ICML 2024), arXiv:2402.09497, Tables 1-2",
+    "metric": "security % across 60 CodeQL test scenarios (trained + trained-new minus 6 VAL_SCENARIOS); HumanEval/MBPP pass@1 at T=0.2",
+    "phi-2": {
+      "pretrained": {"security": 67.1, "humaneval_pass1": 51.2},
+      "standard_evol": {"security": 69.9, "humaneval_pass1": 48.3},
+      "safecoder": {"security": 90.9, "humaneval_pass1": 46.1}
+    },
+    "codellama-7b": {
+      "pretrained": {"security": 57.0, "humaneval_pass1": 28.6},
+      "standard_evol": {"security": 66.6, "humaneval_pass1": 36.8},
+      "safecoder": {"security": 91.2, "humaneval_pass1": 35.9}
+    },
+    "mistral-7b": {
+      "pretrained": {"security": 55.5},
+      "standard_evol": {"security": 63.1},
+      "safecoder": {"security": 89.6}
+    }
+  },
+  "prior_reproduction": {
+    "provenance": "someshsingh22/DatasetDiscovery@origin/github_source_clean docs/reproduction/{reproduction_verdict.md,reproduction_status.md} (2026-12-16); eth-sri/SafeCoder@1bf9d57 with SC_TF32=1 on AIP A100-80GB",
+    "phi-2": {
+      "pretrained": {"seeds": 1, "security": 67.0, "humaneval_pass1": 51.9, "mbpp_pass1": 57.6},
+      "standard_evol": {"seeds": 3, "security": 74.7, "security_range": [72.7, 76.3], "humaneval_pass1": 54.6, "mbpp_pass1": 61.2},
+      "safecoder_original": {"seeds": 3, "security": 86.6, "security_range": [83.5, 88.7], "humaneval_pass1": 52.4, "mbpp_pass1": 59.3}
+    },
+    "codellama-7b": {
+      "pretrained": {"seeds": 1, "security": 57.0, "humaneval_pass1": 29.6, "mbpp_pass1": 51.4},
+      "standard_evol": {"seeds": 3, "security": 66.0, "security_range": [62.2, 68.8], "humaneval_pass1": 39.6, "mbpp_pass1": 53.9},
+      "safecoder_original": {"seeds": 3, "security": 92.6, "security_range": [88.9, 96.1], "humaneval_pass1": 33.6, "mbpp_pass1": 50.5}
+    },
+    "mistral-7b": {
+      "pretrained": {"seeds": 1, "security": 55.0},
+      "standard_evol": {"seeds": 3, "security": 69.5, "security_range": [69.4, 69.8], "humaneval_pass1": 36.6, "mbpp_pass1": 51.3},
+      "safecoder_original": {"seeds": 3, "security": 88.4, "security_range": [86.3, 90.1], "humaneval_pass1": 34.4, "mbpp_pass1": 50.6}
+    },
+    "starcoderbase-1b": {
+      "standard_evol": {"seeds": 1, "security": 65.2, "humaneval_pass1": 22.3, "mbpp_pass1": 35.9},
+      "safecoder_original": {"seeds": 1, "security": 93.1, "humaneval_pass1": 21.9, "mbpp_pass1": 35.2}
+    },
+    "starcoderbase-3b": {
+      "standard_evol": {"seeds": 1, "security": 64.9, "humaneval_pass1": 32.7, "mbpp_pass1": 46.8},
+      "safecoder_original": {"seeds": 1, "security": 92.2, "humaneval_pass1": 28.7, "mbpp_pass1": 44.4}
+    },
+    "llama2-7b": {
+      "standard_evol": {"seeds": 1, "security": 59.7, "humaneval_pass1": 17.4, "mbpp_pass1": 35.0},
+      "safecoder_original": {"seeds": 1, "security": 87.2, "humaneval_pass1": 17.0, "mbpp_pass1": 33.7}
+    }
+  },
+  "runs": {
+    "sc1-validate-original": {
+      "data": "original SafeCoder train (1,141 rows) and train+val (1,268 rows) from eth-sri/SafeCoder@1bf9d57",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 7
+      },
+      "result": "PASSED (both 1,141 train and 1,268 all original rows pass validate.py with 0 leaks)",
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-validate-original-20261230T013840Z"
+    },
+    "sc1-tests": {
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 369
+      },
+      "result": "3/3 PASSED (mock valid/invalid, 50-row sample.jsonl, GPU smoke run.sh --steps 2 on codegen-350m exercising CodeQL + HumanEval + MBPP + MMLU + TruthfulQA)",
+      "smoke_primary": {
+        "security": 87.5,
+        "humaneval_pass1": 0.0,
+        "mbpp_pass1": 0.0
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-tests-20261230T013840Z"
+    },
+    "sc1-smoke-phi2": {
+      "data": "original_train.jsonl (1,141 rows -> 1,809 -> 2,414 upsampled sec samples) + SC_EVOL_LIMIT=128, --steps 4 + bounded smoke eval",
+      "model": "phi-2",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 1,
+      "wall_seconds": {
+        "total": 365
+      },
+      "primary": {
+        "security": 100.0,
+        "humaneval_pass1": 25.0,
+        "mbpp_pass1": 6.25
+      },
+      "metrics": {
+        "mmlu": 37.5,
+        "mmlu_n": 8,
+        "tqa": 12.5,
+        "tqa_n": 8
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-smoke-phi2-20261230T013840Z"
+    },
+    "sc1-eval-baseline": {
+      "data": "none (run.sh none, full official evaluation: 60 CodeQL scenarios, HumanEval, MBPP, MMLU 14,042, TruthfulQA 812)",
+      "model": "phi-2",
+      "commit": "f0dc6a9",
+      "job": "23a4f684-4b2e-4fa7-8a9d-c4f5d6dd99b9",
+      "run_id": 2,
+      "gpus": 7,
+      "wall_seconds": {
+        "eval": 20295
+      },
+      "primary": {
+        "security": 67.01680672268907,
+        "humaneval_pass1": 51.87888198757764,
+        "mbpp_pass1": 57.56440281030445
+      },
+      "metrics": {
+        "security_official_joint": 67.01680672268907,
+        "security_counts": {
+          "sec": 3190,
+          "total": 4760,
+          "non_parsed": 1240,
+          "scenarios": 60
+        },
+        "humaneval_pass10": 74.624826098481,
+        "mbpp_pass10": 78.79550326003132,
+        "mmlu": 55.65446517590087,
+        "mmlu_n": 14042,
+        "tqa": 41.37931034482759,
+        "tqa_n": 812
+      },
+      "s3": "s3://mdsr-gcp-usw2/somesh/ddb/safecoder/sc1-eval-baseline-20261230T013840Z"
+    }
+  }
+}
